@@ -83,6 +83,18 @@ export default deployScript(
         account: deployer,
       });
     }
+
+    await env.deploy("FlashLoanLiquidator", {
+      account: deployer,
+      artifact: artifacts.FlashLoanLiquidator,
+      args: [lending.address, cornDEX.address, cornToken.address],
+    });
+
+    await env.deploy("Leverage", {
+      account: deployer,
+      artifact: artifacts.Leverage,
+      args: [lending.address, cornDEX.address, cornToken.address],
+    });
   },
   { tags: ["Lending"] },
 );
